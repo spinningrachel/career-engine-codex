@@ -84,6 +84,15 @@ def adapt_intake_corrections(target):
         path.write_text(text)
 
 def adapt_linkedin_removal(target):
+    discovery = target / "references/connector-discovery.md"
+    if discovery.exists():
+        coach = target / "agents/career-coach.md"
+        anchor = "continue to step 2b (company careers page, ATS/board mirrors, exact-title search)."
+        if coach.read_text().count(anchor) != 1 or "The one exception:" not in discovery.read_text():
+            raise RuntimeError("LinkedIn removal consumer changed; review required")
+        coach.write_text(coach.read_text().replace(anchor, "go directly to intake Step 0.5’s rungs 2–5 for every LinkedIn URL. Skip direct and rendering fetches of LinkedIn, including redirects. Preserve the once-per-run removal notice and LinkedIn-blocked outcome."))
+        discovery.write_text(discovery.read_text() + "\nHost mapping for Codex and ChatGPT: ToolSearch means inspect the authorized tool catalog and available discovery capabilities by name and purpose, including aggregator schemas. Report unavailable discovery honestly. Apply section 2 before general retry instructions, including job searches. Preserve every required research dimension and never invent counts or reachability. Outreach actions are recommendations only.\n")
+        return
     """Resolve legacy consumers against upstream's October 31 no-fetch policy."""
     edits = {
         'agents/career-coach.md': [
@@ -146,7 +155,7 @@ def adapt_job_discovery(target):
         'a connection was created. Record the tools discovered, queries actually made, '
         'results and unavailable capabilities this run. Provider examples do not '
         'establish installed connectors. Preserve rung 2’s queries to every discovered '
-        'job-data connector with company + exact title, then company alone, stopping '
+        'job-data connector with company + exact title, then company alone, subject to section 2 of references/connector-discovery.md. Complete every relevant connector search before stopping '
         'when usable matching live content is found as the ladder requires. Never '
         'query linkedin-mcp or fetch linkedin.com through any tool. An unavailable '
         'tool falls through as prescribed; an unexecuted search is never evidence '

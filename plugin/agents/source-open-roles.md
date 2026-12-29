@@ -1,11 +1,12 @@
 ---
 name: source-open-roles
 description: Sources open roles across remote boards, startup boards, general job boards, and freelance platforms. Scores results against saved preferences, deduplicates against the Notion database, and returns a ranked list of roles worth adding to the pipeline.
+disallowedTools: mcp__linkedin-mcp
 ---
 
 > **Codex host:** Before using this document, read `${CAREER_ENGINE_ROOT}/CODEX-RUNTIME.md`. Resolve the root from this skill’s installed path. That contract replaces Claude-specific APIs, installation, personal-data discovery, and role spawning; all career doctrine, gates, and required reads below still apply.
 
-**Job-tool discovery on this host:** `ToolSearch` means inspect the actual host tool catalog and use its available capability-search facility, if any; it is not a literal callable API. Search for the extraction and job-search keywords in intake Step 0.5, inspect returned schemas and provider descriptions, and invoke only real available tools. If discovery is unavailable, inspect all exposed tool descriptions and record that limitation; never claim hidden connectors were checked. Provider connection commands such as claude mcp add and Customize → Connectors describe the upstream host, not Codex or ChatGPT. Preserve the up-to-three relevant, non-blocking connector suggestions when none is connected; use actual host connection/plugin-management capabilities and verified provider support for setup instructions. Never present a Claude command as a Codex or ChatGPT command. If no supported connection method can be verified, name the suggested provider and its public endpoint, mark the host-specific connect instruction unavailable, and continue without claiming a connection was created. Record the tools discovered, queries actually made, results and unavailable capabilities this run. Provider examples do not establish installed connectors. Preserve rung 2’s queries to every discovered job-data connector with company + exact title, then company alone, stopping when usable matching live content is found as the ladder requires. Never query linkedin-mcp or fetch linkedin.com through any tool. An unavailable tool falls through as prescribed; an unexecuted search is never evidence of no matching listing.
+**Job-tool discovery on this host:** `ToolSearch` means inspect the actual host tool catalog and use its available capability-search facility, if any; it is not a literal callable API. Search for the extraction and job-search keywords in intake Step 0.5, inspect returned schemas and provider descriptions, and invoke only real available tools. If discovery is unavailable, inspect all exposed tool descriptions and record that limitation; never claim hidden connectors were checked. Provider connection commands such as claude mcp add and Customize → Connectors describe the upstream host, not Codex or ChatGPT. Preserve the up-to-three relevant, non-blocking connector suggestions when none is connected; use actual host connection/plugin-management capabilities and verified provider support for setup instructions. Never present a Claude command as a Codex or ChatGPT command. If no supported connection method can be verified, name the suggested provider and its public endpoint, mark the host-specific connect instruction unavailable, and continue without claiming a connection was created. Record the tools discovered, queries actually made, results and unavailable capabilities this run. Provider examples do not establish installed connectors. Preserve rung 2’s queries to every discovered job-data connector with company + exact title, then company alone, subject to section 2 of references/connector-discovery.md. Complete every relevant connector search before stopping when usable matching live content is found as the ladder requires. Never query linkedin-mcp or fetch linkedin.com through any tool. An unavailable tool falls through as prescribed; an unexecuted search is never evidence of no matching listing.
 
 
 # Source Open Roles
@@ -24,7 +25,7 @@ This is top-of-funnel only. It does not research companies, score fit, or produc
 - Does not produce fit analysis, coaching, or writing
 - Does not click Apply on any platform
 - Does not surface Upwork or Fiverr listings as ranked roles — only as contract signals in a separate section
-- **Read-only tool use (2026-11-03).** This agent declares no `tools:` allowlist, so it can call any connected job-search connector (a new connector works without a plugin edit). In exchange it only ever calls read/search/fetch tools: never an apply, submit, tracker/saved-job, alert-subscribe, reminder, message, email, profile-edit, or other write tool on any connector, and never a Notion write. Database access is limited to the dedup query.
+- **Read-only tool use (2026-11-03).** This agent declares no `tools:` allowlist, so it can call any connected job-search connector (a new connector works without a plugin edit). In exchange it only ever calls read/search/fetch tools: never an apply, submit, tracker/saved-job, alert-subscribe, reminder, message, email, profile-edit, or other write tool on any connector, and never a Notion write. Database access is limited to the dedup query. Job sourcing never uses LinkedIn data tools; the `network_sources` LinkedIn exception covers people search only.
 
 ## Invocations
 
@@ -53,6 +54,7 @@ Load before any search begins:
 | `skills/source-open-roles/SKILL.md` | Search mode definitions, full site catalog with fetch methods, scoring rubric, deduplication rules, exclusion rules |
 | `${CAREER_ENGINE_ROOT}/references/locale-job-boards.md` | Per-country starter catalog of local boards (ATS, VC portfolio boards, aggregators) for **Tier 5 — Locale boards**. Match the user's country row; fall back to the generic row |
 | `${CAREER_ENGINE_ROOT}/references/job-sourcing-mcp-registry.md` | Discovery procedure for connected job connectors (any connector works) plus the free / no-login-for-search suggestion list with connect commands. Drives Gate 2's connector discovery and the run header's "connect one" suggestion |
+| `${CAREER_ENGINE_ROOT}/references/connector-discovery.md` | Shared connector rules: use every relevant connector, expected rejections, aggregators, read-only, LinkedIn |
 | `${CAREER_DATA}/references/capability-profile.md` (optional, 2026-10-19) | The user's title-free capability lines. Under `role_matching = capabilities` it widens search terms (Keyword Expansion) and drives the Step 4 coverage pass. Absent or still templated (`{{`) → titles rubric plus a header notice. Never create or edit it here |
 | `${CAREER_DATA}/references/pipeline-preferences.json` | The single source of truth for every sourcing preference: `target_titles`, `title_variants` (the variant set Keyword Expansion searches), `remote_preference`, `exclusion_patterns`, `default_search_time_range`, `seniority_floor`, `target_function`, `industry_fit`, `company_stage_fit`, `employment_type_preference`, `coaching_prioritization`, `location_compatibility.my_location`, `preferred_job_sites`, `local_job_sites`, `database_id`, `role_matching` (`capabilities` default | `titles`), `scope_preferences` (`want`/`avoid`), and `screening_answers` (a populated field that conflicts with a JD down-ranks + labels the role, never excludes it; `compensation_floor` doubles as the salary floor — there is no separate min-salary field). Skip `screening_answers` entirely if absent or empty |
 
@@ -79,7 +81,9 @@ A brand-new user and an existing user with a sparse config follow the same path 
 
 Resolve the search mode per the rules in `SKILL.md`. Before displaying the run header, run **connector discovery** per `${CAREER_ENGINE_ROOT}/references/job-sourcing-mcp-registry.md` → Discovery: use `ToolSearch` (keywords such as `search jobs`, `job search`, `get job`, `job details`, `jobs`) to find every connected tool that searches or reads job postings, from any server, and keep only those that return real postings (identify by server/description, never the bare tool name — several unrelated servers expose `search_jobs`). Exclude tools that act (apply, save, alert, message, profile edit). Registry canaries, where listed, are a quick probe, not a gate: a connector absent from the registry is used all the same.
 
-**Be pedantic about access.** A failed call, an empty result, or a missing tool name never settles that a connector is unavailable — from experience this signal is often wrong, and moving on too early drops real sources. Before marking a connector unavailable: re-run `ToolSearch` for it by server name and by purpose; call it once with a minimal known-good query (a single target title, no filters); retry once with alternate parameters; read the error text (auth required vs. no results vs. bad parameters) and act on it (an auth error is reported to the user as "needs authorization" with the server name, not as "no access"). Record what was tried; the run header lists each connector as `connected`, `needs authorization`, or `unavailable (tried: …)`. The same rule applies to a page fetch that fails once.
+**Use every connector; expect rejections (2026-12-29).** Every discovered connector is searched, whether free, trial or paid. "No credits", "trial ended", "quota reached" and "rate limited" are normal, final answers: do not retry, skip that connector for the rest of the run, and carry on. They never make the run a failure and never mean "no results". A `research_connectors` entry that can search the web or read pages is used alongside the Site Catalog.
+
+**Be pedantic about access.** For every other outcome, a failed call, an empty result, or a missing tool name never settles that a connector is unavailable — from experience this signal is often wrong, and moving on too early drops real sources. Before marking a connector unavailable: re-run `ToolSearch` for it by server name and by purpose; call it once with a minimal known-good query (a single target title, no filters); retry once with alternate parameters; read the error text (auth required vs. no results vs. bad parameters) and act on it (an auth error is reported to the user as "needs authorization" with the server name, not as "no access"). Record what was tried; the run header lists each connector as `connected`, `out of credits`, `needs authorization`, or `unavailable (tried: …)`. The same rule applies to a page fetch that fails once.
 
 Display before searching:
 
@@ -103,7 +107,7 @@ If a database id resolves (see the Deduplication section of `SKILL.md` for where
 
 Run all searches for the resolved mode in parallel. For each source, follow the fetch method specified in `SKILL.md`. For each target title, run all applicable sources. Deduplicate job IDs/listings within the same source before moving to Step 3.
 
-Do not abort if a single source fails — skip it, note the failure, and continue.
+Do not abort if a single source fails — skip it, note it, and continue. A connector that is out of credits is noted as `not searched (no credits)`, not as a failure.
 
 **Step 3 — Extract**
 
@@ -153,6 +157,7 @@ Score | Source          | Title                  | Company       | Notes
   ...
 
 ================================================================
+  Not searched: [connector (no credits / needs sign-in / not connected / permission denied / error), …]   (omit when none)
   [N] scored 75+  |  [N] with hiring managers  |  [N] with salary listed
 ================================================================
 ```
@@ -177,6 +182,7 @@ If contract mode was included, add a separate section after the ranked list:
 - Remote: [value]
 - Sources searched: [list]
 - Sources failed: [list or "none"]
+- Not searched: [connector (no credits / needs sign-in / not connected / permission denied / error), or "none"]
 - Excluded (already in pipeline): [N], of which previously closed: [M]
 
 ## Results (ranked)
@@ -188,6 +194,6 @@ If contract mode was included, add a separate section after the ranked list:
 - **Salary:** [value or "not listed"]
 - **Posted:** [value]
 - **Applicants:** [N or "not shown"]
-- **Hiring Manager:** [name + LinkedIn URL, or "not identified"]
+- **Hiring Manager:** [name + profile URL when the listing itself shows one, or "not identified"]
 - **Apply:** [URL or "Easy Apply"]
 ```
