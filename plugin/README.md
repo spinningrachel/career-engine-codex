@@ -85,6 +85,56 @@ Everything beyond this quick start lives in the **[Wiki](https://github.com/spin
 
 ## Changelog
 
+### 2026-12-29 — Your network and all your connectors
+
+**New features**
+- **Your own network is searched for every researched role.** List where your network can be searched in the new optional `network_sources` key. The career coach searches every entry for hiring managers, internal advocates and introductions, merges duplicates, and shows the source and any connection path. With no list, it uses any connected network-search tool it finds, except LinkedIn data tools. Public web research always runs as well.
+- **All online research uses your connectors.** The career coach, intake, edit, prioritization, sourcing, technical writer and freelance manager now find relevant connectors by purpose, including tools held inside aggregator connectors, and use them alongside web search. The optional `research_connectors` key lists ones to always include. New connectors work without a plugin update.
+- **Setup and the career coach can set both keys.** Setup asks two short questions; later, tell the coach "add a network source."
+
+**Improvements**
+- **A connector that is out of credits is not a failure.** Per the user: "there will be instances (sometimes many) that the calls are rejected and that shoulnd't cause the agent to think it has failed." Agents try every relevant connector, skip any that reject the call for credits, quota or an ended trial, never read that as "not found", and name it once in the run summary. They never buy credits or upgrade a plan.
+- **Confidence labels mean something in the outreach map.** Each person is `[HIGH]`, `[MEDIUM]` or `[LOW]` based on what a source confirmed. The map's table is unchanged.
+
+**Changed (per the user's 2026-12-29 request)**
+- **Fixed tool allowlists removed** from `career-coach`, `technical-writer` and `freelance-manager`, which blocked them from calling connectors: "no tools allowlist, plus an explicit read-only rule. Check every other agent that searches online." `linkedin-mcp` stays blocked on every agent that searches online.
+- **The blanket `[LOW]` tag and the web-only outreach rule are replaced:** "Replace the blanket [LOW] tag with the existing confidence labels, based on what a source confirmed" and "Keep public web research as an addition, and as the fallback."
+- **LinkedIn has one exception, off by default:** "LinkedIn data returned by a connector the user named in network_sources." It covers people search only. LinkedIn pages are still never opened, fetched or scraped, and `linkedin-mcp` is still never used. Setup explains first that LinkedIn restricts automated access and that some connectors resell scraped data.
+
+**Bug fixes**
+- **Leftover instructions to check LinkedIn pages** in the coach's research and hiring-manager steps contradicted the 2026-10-31 ban. They now point to your network sources, team pages and connected people sources.
+- **A connector ID from one installation** was written into the Upwork steps, so they could not work for anyone else. The tool is now found by name.
+
+**Upgrading:** no action required. Both keys are optional.
+
+### 2026-12-11 — CV tools preference
+
+**New features**
+- **`cv_tools.mode` CV preference (issue #26)** — a new optional `pipeline-preferences.json` key decides whether a Detailed CV carries a `## TOOLS` section. `auto` (the default, also when the key is absent) keeps the existing Role Type/JD heuristic exactly; `enabled` always includes the section, and every tool the JD names that you have documented must appear in it (the gatekeeper's CV Check Gate 0 fails the CV otherwise); `disabled` never includes it, and tool-name keywords are then excluded from Gate 0's coverage thresholds so they can't deadlock a revision loop. No mode ever adds an undocumented tool, Brief CVs still never have a Tools section, and the no-tool-names-in-bullets ban is unchanged. Setup asks the question once.
+
+### 2026-12-10 — Cover letters: argument, not CV tour
+
+**Improvements**
+- **The letter has four purposes** — enthusiasm, gap coverage (only when gap handling is enabled), the professional's credo, and their core strengths. Per the user: "the cover letter should never be a cv regurgitation nor a checklist. it must be only a way to show enthusiasm, when enabled, cover gap issues, and always showcase the core creedo of the professional" and "showcase the professional's core strengths. and of course, no single para should necessarily be dedicated to only a single point and vice versa." A paragraph may serve several purposes; one that serves none is cut.
+- **Outlines are organized by idea, not employer.** Each outline line states a point and the purposes it serves. `LEAD:` is optional, because "not every para and not even every letter always has to cite specific experiences." There are at most 3 argument lines and no JD-duty lines. Each employer is named once, with at most one "At [Employer]" opening.
+- **The "what the CV can't say" test** replaces the 2026-10-21 outline-evidence exception. If the CV already carries a point, it is skipped. If the CV can't carry it (a judgment, a trade-off, why), it is used. If the CV has the headline but not the detail, only the detail is cited.
+- **Measurement is a thread in the right posture, for every role.** Director, Head, VP, Chief, and GM roles, and Strategic letters, say what the professional would measure and decide. Other roles say how the seat is judged. Per the user: "at my seniority i wouldn't expect to be measured. i'd expect to measure." The new optional `measurement_posture` key overrides the default. A standalone measure paragraph passes only when it connects to the paragraph before it.
+- **Gate 9 blocks are now purposes.** Philosophy becomes Credo, in any position. Proof becomes Strengths, and a named outcome is optional. Objection-Preemption becomes Gap coverage and is required only when gap handling is enabled.
+
+**Bug fixes**
+- **Employer-tour letters passed every gate.** coach-gates item 12, letter-gates Gate 9 ("Letter-purpose and anchor checks"), and three new lint checks now fail them: `LETTER-AT-OPENING`, `LETTER-EMPLOYER-REPEAT`, and `LETTER-MEASURE-POSTURE`. A new regression case, `scripts/test-letter-regression.sh`, carries the original letter, anonymized.
+
+### 2026-11-08 — Core Company Facts
+
+**New features**
+- **Core Company Facts property** — the coach now fills a seven-line company brief for every researched role: Founded, Headquarters, Leadership (founders), USP (the role's product line only), Key Scale & Adoption, Funding, Valuation. Add a text property named `Core Company Facts` to your tracker; without it the facts are skipped.
+
+**Improvements**
+- **Plain-language CV Titles label** — lines taken from your saved rules now read "set in your preferences file (pipeline-preferences.json)" instead of "user-stated" (your words: "no user will understand that in a million years. why does'nt it just say that that's what the json says?"), and the gatekeeper verifies the rule exists.
+- **`coach-led` title rule** — `cv_title_rules` entries now take `keep`, `retitle-as` or `coach-led` (the coach decides for each role). Only the first two are locks.
+- **Better competitors and company facts** — the coach now cross-checks Crunchbase, PitchBook, Growjo, RocketReach, company pages and a Google/Gemini query (no connectors needed), and picks competitors by product category and buyer instead of company size; the country flag on competitors is removed (per your instruction: "yes get rid of it"); the old "prioritize country-present competitors first" rule is replaced because the Competitors section was "rather faulty". Gatekeeper item 17 fails off-category competitors.
+- **Landscape ends after User Voice** — per your instruction ("remove the section that appears at the end called Company & Org. Instead, the coach should also populate the new Core Company Facts property"), the `## Company & Org` section is removed; company basics live only in `Core Company Facts`. The gatekeeper now fails a Landscape that still carries it and fails any Core Company Facts block that isn't exactly the seven lines.
+
 ### 2026-11-08 — Senior-role measure woven into the letter; run records and cleanup
 
 **New features**

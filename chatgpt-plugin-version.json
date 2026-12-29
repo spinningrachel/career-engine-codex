@@ -1,6 +1,6 @@
 {
-  "package_version": "1.0.0+upstream.e99d58abf554.chat.95ca0308ed64",
-  "upstream_commit": "e99d58abf55412751af09c667a4bc6e28cc5842b",
+  "package_version": "1.0.0+upstream.d5ef20098c4c.chat.1603c38c51e4",
+  "upstream_commit": "d5ef20098c4ce3d121d042c6785d97348bd4ff39",
   "archive": "career-engine-chatgpt-plugin.zip",
-  "archive_sha256": "0da857c1bb008fcd3f408ad3f4b83eeb1b2f39778aa51471c5c1d9dc8061c09a"
+  "archive_sha256": "e800ce58fab34d20e6ece1979b69bafe450b83158414f30115aa9c102a8e4ae8"
 }

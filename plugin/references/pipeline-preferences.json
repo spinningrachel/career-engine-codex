@@ -30,6 +30,10 @@
     "description": "Which CV format to produce. 'Detailed' (default) = the existing full CV. 'Brief' = the one-page two-column condensed CV. 'Variant' = read the per-role 'CV Type' field from your configured database backend instead (values 'Detailed'/'Brief') — defaults to Detailed if that field is empty for a role; under Variant the career coach recommends a value at intake and fills the field only when empty (your own value always wins). The 'CV Type' database field is a fixed name — setup instructs you to add it directly. brief_has_photo ('yes'/'no', optional) tells cv-writer whether your Brief template has a photo — leave blank to assume no photo. market_norms (optional free text) = YOUR OWN CV-format norms per market, e.g. 'Israeli tech: Brief unless C-suite; US roles: Detailed' — when present, it is the authoritative first source for the coach's CV Type recommendation.",
     "market_norms": ""
   },
+  "cv_tools": {
+    "mode": "auto",
+    "description": "OPTIONAL. Whether your Detailed CV carries a ## TOOLS section. 'auto' (default, also when absent or empty) = the plugin decides from Role Type and the JD, as before. 'enabled' = always include ## TOOLS, and every tool the JD names that you have documented (01-writing-rules.md Section 8 Tools, or your background files) must appear in it; the gatekeeper fails the CV otherwise. 'disabled' = never include ## TOOLS. No mode ever adds a tool you have not documented. Brief CVs never have a ## TOOLS section."
+  },
   "cv_footer": {
     "inject": true,
     "description": "Whether the user wants to inject their Education and Languages as part of the workflow. If not, the user needs to inject themselves after the workflow ends."
@@ -39,17 +43,23 @@
   "local_job_sites": [],
   "role_matching": "capabilities",
   "role_matching_description": "OPTIONAL. How roles are matched to you. 'capabilities' (default when absent) = responsibility coverage against your capability profile and background, titles only a nudge — sourcing, Prioritization and the coach all score what a role asks you to do. 'titles' = rigid, official-titles-only: Prioritization uses the title-based read, sourcing keeps the title rubric, and the CV plan defaults to Keep (your recorded titles).",
+  "measurement_posture": "",
+  "measurement_posture_description": "OPTIONAL. How your cover letters talk about success. 'measure' = you name what you would measure and how you would decide with it (the default for Director, Head, VP, Chief and GM roles, or Strategy = Strategic). 'measured' = you name how the seat will be judged (the default for every other role). Leave empty to use the seniority default per role.",
   "scope_preferences": {
     "want": [],
     "avoid": [],
     "description": "OPTIONAL. Responsibilities you want more of (want) and refuse to do (avoid), in generic discipline vocabulary (e.g. 'category creation', 'sales-quota ownership'). Feeds matching only: sourcing, Prioritization and the coach's Priority. Never a hard filter and never a run blocker."
   },
   "cv_title_rules": [],
-  "cv_title_rules_description": "OPTIONAL. Standing CV-title rules, replacing the per-role 'CV Title Preferences' tracker field (still read when present). Each entry: {\"employer\": \"\", \"disposition\": \"keep|retitle-as\", \"title\": \"\", \"note\": \"\"}. Feeds presentation only: the coach's CV Titles plan and the cv-writer.",
+  "cv_title_rules_description": "OPTIONAL. Standing CV-title rules, replacing the per-role 'CV Title Preferences' tracker field (still read when present). Each entry: {\"employer\": \"\", \"disposition\": \"keep|retitle-as|coach-led\", \"title\": \"\", \"note\": \"\"}. keep = always show your real title at that employer; retitle-as = always show the exact title in \"title\"; coach-led = the coach decides per role (the default for any employer with no entry). Only keep and retitle-as are locks. Feeds presentation only: the coach's CV Titles plan and the cv-writer.",
   "target_titles": [],
   "title_variants": {
     "description": "Search variant sets per target title, ~6-8 each (seniority variants like Lead/Manager/Director/Head/VP, phrasing variants like PMM/Product Marketing Manager, adjacent-function variants). Keys are your target titles; values are arrays of variant strings searched at sourcing time. Example: {\"Head of Marketing\": [\"VP Marketing\", \"Marketing Director\", \"Head of Growth\", \"GTM Lead\"]}. Seeded on first sourcing run if empty; human-editable any time."
   },
+  "network_sources": [],
+  "network_sources_description": "OPTIONAL. Where your own network can be searched for hiring managers, advocates and introductions. Ordered list of {\"network\": \"\", \"connector\": \"\"}: network = a label you recognise, connector = the connector's name as it appears in your Claude settings. Every entry is searched every time. Empty = any connected network-search tool is used, except LinkedIn data tools. Naming a connector here is the only way LinkedIn data is ever used: LinkedIn restricts automated access, and some connectors resell scraped data.",
+  "research_connectors": [],
+  "research_connectors_description": "OPTIONAL. Connectors to include in all online research (company, market, reviews, news), as they appear in your Claude settings. Other relevant connected connectors are found and used automatically, so leave this empty unless you want to be sure one is included. Free plans and trials are fine: a connector that is out of credits is skipped and named in the run summary.",
   "remote_preference": "",
   "exclusion_patterns": [],
   "default_search_time_range": "last week",

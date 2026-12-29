@@ -552,7 +552,7 @@ Ask: "How do you want to track your job applications? Options: **Notion** (recom
 6. Say: "**Important:** Do not rename the columns in your Notion database. The pipeline writes to them by exact name — renaming breaks the integration silently."
 
 7. **CV Type property — only relevant if Variant mode is chosen later in this phase.** The duplicated template likely does not include this property yet, since it's new. Once the CV Type question below (under "Document templates") is answered, if the answer was `Variant`, come back here and say: "Since you chose to let each role decide its CV format, add a **Select** property to your Notion database named exactly `CV Type`, with two options: `Detailed` and `Brief`. You set this per role yourself — the pipeline reads it, never writes to it." Skip this step entirely if `Detailed` or `Brief` was chosen instead — there's nothing to add.
-8. **Role-tailoring properties — always.** The duplicated template may predate these two. Say: "Add one **Text** property to your database, named exactly `CV Titles`. It is where the career coach writes its plan for how each of your past job titles should read on the CV for that specific role, and which unrelated roles fold into one line — you can review and edit it before any CV is written." (Standing title wishes live in `pipeline-preferences.json` → `cv_title_rules`, set in Phase 5 — per the user: "even for the 'more rigid' it's better to store this in the json. and not as a one-off per entry in the db". A legacy `CV Title Preferences` column is still read when a tracker has one; setup no longer creates it.) A tracker without `CV Titles` still works — the CV writer then makes those calls itself.
+8. **Role-tailoring properties — always.** The duplicated template may predate these two. Say: "Add one **Text** property to your database, named exactly `CV Titles`. It is where the career coach writes its plan for how each of your past job titles should read on the CV for that specific role, and which unrelated roles fold into one line — you can review and edit it before any CV is written." (Standing title wishes live in `pipeline-preferences.json` → `cv_title_rules`, set in Phase 5 — per the user: "even for the 'more rigid' it's better to store this in the json. and not as a one-off per entry in the db". A legacy `CV Title Preferences` column is still read when a tracker has one; setup no longer creates it.) A tracker without `CV Titles` still works — the CV writer then makes those calls itself. Also add one **Text** property named exactly `Core Company Facts` (the career coach writes seven lines of company basics there — founded, headquarters, founders, product USP, scale, funding, valuation); a tracker without it still works, the coach's facts are simply not saved.
 
 ---
 
@@ -612,13 +612,14 @@ These values must match exactly — they are hard-coded in the pipeline that rea
 ```
 Create a database/table with the following columns. Do not rename them — they are referenced by exact name by an external pipeline.
 
-Columns: Company, Position, Job URL, Status, Priority, Priority Reason, JD Body, JD Fetch Status, Why I Want This Role, Role emphasis, JD proof, Keywords, Strategy, Role Type, Relationship type, Gap handling, Role summary, Hiring Manager's Name, Hiring manager's role, Manager role confirmed, Person who Advertised Role (if not Hiring Manager), No incumbents in this function, Landscape, Culture, Company Stage, Location, First Advertised, Last Pipeline Run, Link to CV, Draft Directory, CV File Name, Letter File Name, Languages, Edit type, CV Type, CV Titles, Note, Agent Status
+Columns: Company, Position, Job URL, Status, Priority, Priority Reason, JD Body, JD Fetch Status, Why I Want This Role, Role emphasis, JD proof, Keywords, Strategy, Role Type, Relationship type, Gap handling, Role summary, Hiring Manager's Name, Hiring manager's role, Manager role confirmed, Person who Advertised Role (if not Hiring Manager), No incumbents in this function, Landscape, Culture, Company Stage, Core Company Facts, Location, First Advertised, Last Pipeline Run, Link to CV, Draft Directory, CV File Name, Letter File Name, Languages, Edit type, CV Type, CV Titles, Note, Agent Status
 
 Select column values (must match exactly):
 - Status: New | Needs Research | Interested | CV Ready for Review | Applied | Researched | Needs Editing | Closed
 - Agent Status: No Status | In Progress (optional; lets two sessions run the same pipeline at once without picking the same roles — pipelines write it, never the user)
 - Priority: 1 | 2 | 3 | 4 | 5 | 6 (the pipeline writes the number, never a word label)
 - JD Fetch Status: Fetched | LinkedIn-blocked | Unfetchable | Manual-entry
+- Core Company Facts: free text (seven lines of company basics — filled by the career coach)
 - Company Stage: Seed | Series A | Series B | Series C | Public | PE-backed | N/A
 - Role Type (multi-select): Builder | Scaler | Specialist | Leader
 - Relationship type: Full time | Part time | Temporary | Fractional/Consulting/Freelance
@@ -660,6 +661,8 @@ Write to the career-data config (`pipeline-preferences.json` → `cv_type`):
 
 **If the user chose `Variant`:** ask, optionally, one time: "Do you have your own rules of thumb for when a market or role type gets the short vs. the full CV? (e.g. 'Israeli tech: Brief unless C-suite; US roles: Detailed') — free text, skip if not." Write the answer to `cv_type.market_norms` (empty string if skipped). When populated, this is the authoritative first source for the coach's per-role CV Type recommendation (`coach-analysis.md` → CV Type judgment principle, rule 1) — her own market knowledge, never a plugin-shipped table.
 
+**CV tools section (`cv_tools.mode`, optional, 2026-12-06).** Ask once: "Should your CV list the tools and software you use? Options: let the pipeline decide per role from the role type and the job description (the default), always include a Tools section (every tool the job description names that you've documented is then required), or never include one." Write `cv_tools.mode` as `auto` (default, also if she skips), `enabled`, or `disabled`. Applies to Detailed CVs only; Brief never has a Tools section. If she chose `enabled` and `01-writing-rules.md` §8 → Tools is still blank, tell her that section is where the pipeline finds her tools, since no tool she hasn't documented is ever added.
+
 **If `Variant` was chosen:** the per-role `CV Type` field must exist on whichever job-tracking backend was set up above — see the addition to Option A/B/C's instructions in Phase 5 above (the Notion template needs it added manually; the Sheets/other-platform column list already includes it).
 
 ---
@@ -671,7 +674,7 @@ Ask: "Do you want to use the included CV and cover letter templates, or provide 
 - If own files: copy each into `career-data/references/templates/`, **renaming to the fixed filename regardless of the file's original name** — the user's file becomes `cv.dotx` / `cover-letter-template.dotx`. The pipeline cannot find a template under any other filename.
 - If default: copy the plugin's own `${CAREER_ENGINE_ROOT}/references/cv-template-default.dotx` and `${CAREER_ENGINE_ROOT}/references/cover-letter-template.dotx` into `career-data/references/templates/` as `cv.dotx` and `cover-letter-template.dotx`.
 
-**Role matching and title rules (2026-10-19).** Ask once: "Should roles be matched to what you can do (responsibility coverage; titles only a nudge — the default), or to official titles only?" Write `role_matching` as `capabilities` (default) or `titles`. Then ask, optionally: "Any standing rules for how your past job titles read on a CV? (e.g. 'always keep my title at Acme')" — write each as a `cv_title_rules` entry (`employer`, `disposition` `keep`|`retitle-as`, `title`, `note`); blank is fine. Write the confirmed Phase 4 `scope_preferences` here too. All three keys are optional in the JSON block.
+**Role matching and title rules (2026-10-19).** Ask once: "Should roles be matched to what you can do (responsibility coverage; titles only a nudge — the default), or to official titles only?" Write `role_matching` as `capabilities` (default) or `titles`. Then ask, optionally: "Any standing rules for how your past job titles read on a CV? (e.g. 'always keep my title at Acme')" — write each as a `cv_title_rules` entry (`employer`, `disposition` `keep`|`retitle-as`|`coach-led`, `title`, `note`); say in plain words what each does: keep = always show your real title there, retitle-as = always show the exact title you give, coach-led = the coach decides for each role. Blank is fine and means coach-led. Write the confirmed Phase 4 `scope_preferences` here too. **Measurement posture (2026-12-10):** do not ask by default — leave `measurement_posture` empty so each letter uses the seniority default (Director, Head, VP, Chief and GM roles name what they would measure; other roles name how they would be judged). Write `measure` or `measured` only if the user volunteers a standing preference. All four keys are optional in the JSON block.
 
 **CV footer (Education/Languages) — `static-cv-footer.md`, and its Hebrew twin — ask first (2026-07-12 fix).** Every CV export can append a static Education/Languages block after cv-writer's own markdown, before pandoc conversion (`$CV_FOOTER` — see `career-engine-export/SKILL.md`'s Templates section, 2026-07-09 fix); whether it does is `cv_footer.inject` in `pipeline-preferences.json` (default `true`). Ask before assuming: "Should the pipeline add your Education/Languages section to every CV automatically, or do you handle that yourself — e.g. a personal Word macro you already run after export?" — some users already have their own process and don't want a second, plugin-managed copy to keep in sync.
 - **If she wants it managed:** set `cv_footer.inject` to `true` (or leave it at its default), copy the plugin's blank default `${CAREER_ENGINE_ROOT}/skills/career-engine-export/static-cv-footer.md` into `career-data/references/static-cv-footer.md` (and, only if a second language was configured, `static-cv-footer-he.md` into `career-data/references/static-cv-footer-he.md`), then ask: "I've added a placeholder Education/Languages section that appears on every CV — what are your actual degrees, institutions, and languages? I'll fill it in now." Write her real answers directly into the copied career-data file, replacing the `{{...}}` placeholders — never leave this step for "later," since every export between now and then would ship the unfilled placeholder text.
@@ -768,6 +771,9 @@ Write the answers into `target_titles` (array, priority order), `remote_preferen
     "cv_type": {
       "mode": "<Detailed | Brief | Variant>",
       "brief_has_photo": "<yes / no, or empty>"
+    },
+    "cv_tools": {
+      "mode": "<auto | enabled | disabled>"
     },
     "favorite_brands": [],
     "preferred_job_sites": [],
@@ -894,7 +900,24 @@ Confirm: "Phase 7 complete. Job-preferences rules are configured."
 
 ### Phase 7 — Job-search connectors (2026-11-03)
 
-Discover connected job-search connectors per `references/job-sourcing-mcp-registry.md` → Discovery (pedantic access checks apply — a failed call is not "no access"). If none is connected, show up to 3 free / no-login-for-search suggestions from that file's list, picked for the user's location and function, each with its connect command. One short message, never blocking, never repeated in this setup run. Connected connectors are used automatically by sourcing and by the JD lookup; no config is written for them. Job-search preferences (`target_titles`, `remote_preference`, etc.) stay optional — sourcing infers anything left empty.
+Discover connected job-search connectors per `references/job-sourcing-mcp-registry.md` → Discovery (pedantic access checks apply — a failed call is not "no access"). If none is connected, show up to 3 free / no-login-for-search suggestions from that file's list, picked for the user's location and function, each with its connect command. One short message, never blocking, never repeated in this setup run. Connected connectors are used automatically by sourcing and by the JD lookup; no config is written for them. Tell the user once: free plans and trials are fine, and a connector that runs out of credits is skipped and named in the run summary. Job-search preferences (`target_titles`, `remote_preference`, etc.) stay optional — sourcing infers anything left empty.
+
+### Phase 7 — Network and research connectors (2026-12-29)
+
+Optional, and asked even when the user skipped the rest of Phase 7. Two short questions; "skip" to either leaves the key as `[]`, and pipelines run normally.
+
+1. **Network:** "Do you have a connector that can search your own network, for finding hiring managers and people who could introduce you? Tell me which network each one covers and the connector's name as it appears in your Claude settings, in the order you want them searched." Write each as `{ "network": "...", "connector": "..." }` in `network_sources`. Every entry is searched every time. If left empty, any connected network-search tool is still used, except LinkedIn data tools.
+2. **Research:** "Any connectors you always want included when I research companies and markets? I also find and use other relevant ones automatically." Write the names in `research_connectors`.
+
+**LinkedIn notice — always show it before saving `network_sources`, in these words:**
+
+> "LinkedIn restricts automated access to its site and can limit or close accounts that use it. Some connectors resell data scraped from LinkedIn. The plugin never opens LinkedIn pages and does not use LinkedIn data by default. If you list a connector here that returns LinkedIn data, you are choosing to use it, and it will be used only to find people. Do you want to include it?"
+
+Save a connector that returns LinkedIn data only after a clear yes. If you can't tell whether one does, say so and ask. Never add an entry the user did not name.
+
+**Permissions:** if the user wants unattended runs, offer to list the search and read tools of the connectors they named, to add to the `allow` list in their own `~/.claude/settings.json`. Search and read tools only.
+
+Write both keys to `career-data` → `references/pipeline-preferences.json`, never to a plugin file.
 
 ---
 

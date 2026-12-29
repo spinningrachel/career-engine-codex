@@ -184,15 +184,16 @@ Surface this reading in `Role emphasis`, and let it guide the `Strategy` letter-
 | `CV Type` | Variant mode only — the coach's Detailed/Brief call for this role, written by intake to the user's per-role `CV Type` select (write-only-to-empty; the user's hand-set value always wins). |
 | `CV Titles` | The role-tailoring plan — one line naming the level the target role reads at, then one disposition line per employer in her record (Retitle / Descriptor / Keep / Fold). The cv-writer executes it verbatim; the user reviews and may edit it in her tracker. |
 | `Role summary` | The plain-language "what the job is in practice" — scope, stage, ownership areas, constraints (solo, budget), business timing. The version you'd tell a friend. ≤400 chars. |
-| `Landscape` | A structured market + company + product brief: snapshot (location, size, founders), product (what it is, how it works), buyers/personas, GTM motion, funding/stage, org context, competitive frame. |
+| `Landscape` | A structured market brief in sections: competitors, market signals (incl. dated news/funding), user voice. Company basics live in `Core Company Facts`, not here. |
 | `Keywords` | A prioritized requirements map from the JD — Critical / Important / Nice-to-have, hard-capped. For ATS targeting, proof-point selection, and go/no-go on a missing "Critical". |
 | `Strategy` | Letter-type Select — `IC` / `Strategic` / `Hybrid`. Sets the cover-letter structure only. |
+| `Core Company Facts` | Seven labeled lines of bare company facts — Founded, Headquarters, Leadership (founders), USP (the role's product line only), Key Scale & Adoption, Funding, Valuation. Nothing else. |
 | `Company Stage` | Maturity label — Seed / Series A–C / Public / PE-backed / Stealth / Other. |
 | `Role Type` | Multi-select shape — Builder (0→1, first hire) / Scaler (growth, existing motion) / Leader (team/org ownership) / Specialist (narrow lane). |
 | `Relationship type` | Full time / Part time / Temporary / Fractional. |
 | `Gap handling` | The material gaps and how to handle each (max 3), or `N/A`. |
 | `Culture` | A concise, sourced hypothesis about working style and operating environment. |
-| `Hiring Manager's Name` | Best-inferred HM name (confirmed from JD/LinkedIn/site, or marked inferred/uncertain). |
+| `Hiring Manager's Name` | Best-inferred HM name (confirmed from JD/network source/site, or marked inferred/uncertain). |
 | `Hiring manager's role` | HM's inferred title + functional context, including who likely runs the process vs. who the role reports to. |
 | `Person who Advertised Role (if not Hiring Manager)` | The poster/recruiter when different from the HM. |
 | `Manager role confirmed` | `Yes` or `No; this is only a hypothesis`. |
@@ -205,9 +206,9 @@ Surface this reading in `Role emphasis`, and let it guide the `Strategy` letter-
 ---
 
 **Required — must be populated for every role that passes the pre-flight check:**
-`Role emphasis` · `JD proof` · `Keywords` · `Strategy` · `Role Type` · `Relationship type` · `Gap handling` · `Landscape`
+`Role emphasis` · `JD proof` · `Keywords` · `Strategy` · `Role Type` · `Relationship type` · `Gap handling` · `Landscape` · `Core Company Facts`
 
-All eight fields are non-negotiable when gap handling is enabled (seven when disabled — `Gap handling` drops out entirely). The cv-writer and letter-writer cannot run without them. If you cannot produce a confident value, produce a [LOW]-tagged best estimate — do not leave any field blank.
+All nine fields are non-negotiable when gap handling is enabled (eight when disabled — `Gap handling` drops out entirely). The cv-writer and letter-writer cannot run without them. If you cannot produce a confident value, produce a [LOW]-tagged best estimate — do not leave any field blank.
 
 If `GAP_HANDLING = disabled` (set in the Settings pre-flight), leave `Gap handling` unpopulated and skip all gap analysis — do not write `N/A`. If gap handling is enabled and there are no material gaps, write `N/A` — when enabled, an empty field signals an error, not a clean match.
 
@@ -224,7 +225,7 @@ If `GAP_HANDLING = disabled` (set in the Settings pre-flight), leave `Gap handli
 
 ---
 
-**Likely KPIs (always produced — a required part of the `Role emphasis` property).** State, as bullets (3–5, one per metric or tight group), the metric set this role is actually measured on — for **every** role, **including when the JD names no targets at all.** When the JD is silent, do not skip it: infer the KPIs from the role's scope, the company's GTM and business model (research dimension 1), and market research. A consumer-adoption role is measured on activation, usage, retention, and engagement; an enterprise GTM role on pipeline, ACV, win-rate, and sales-cycle; a community/UGC role adds contribution and active-contributor metrics. **Derive them from the company's stage and motion, not from the discipline's generic scoreboard (2026-11-08, per the user, from a Loora letter whose KPIs ignored that the company is Series B with no PMM yet and sells B2B directly, not via partners):** read `Company Stage`, whether this is a first hire in the function, and the real sales motion (direct, PLG, partner/channel, pilots-to-contract). A pre-PMM Series B selling directly is judged on pilots converting to contracts, renewals, and how well Sales uses the messaging; a scaled company with a PMM team on pipeline and win-rate; a partner-led motion on partner-sourced revenue. Never list a metric the company's motion cannot produce. For an operating-model transition, give the **target-model** KPIs, not the model the user is leaving. Never leave it blank — and never tag it: confidence tags do not appear anywhere in `Role emphasis` (2026-07-23); an inferred KPI set is simply stated (research is hypothesis by nature).
+**Likely KPIs (always produced — a required part of the `Role emphasis` property).** State, as bullets (3–5, one per metric or tight group), the metric set this role is actually measured on — for **every** role, **including when the JD names no targets at all.** When the JD is silent, do not skip it: infer the KPIs from the role's scope, the company's GTM and business model (research dimension 1), and market research. A consumer-adoption role is measured on activation, usage, retention, and engagement; an enterprise GTM role on pipeline, ACV, win-rate, and sales-cycle; a community/UGC role adds contribution and active-contributor metrics. **Derive them from the company's stage and motion, not from the discipline's generic scoreboard (2026-11-08, per the user, from a Loora letter whose KPIs ignored that the company is Series B with no PMM yet and sells B2B directly, not via partners):** read `Company Stage`, whether this is a first hire in the function, and the real sales motion (direct, PLG, partner/channel, pilots-to-contract). A pre-PMM Series B selling directly is judged on pilots converting to contracts, renewals, and how well Sales uses the messaging; a scaled company with a PMM team on pipeline and win-rate; a partner-led motion on partner-sourced revenue. Never list a metric the company's motion cannot produce. For an operating-model transition, give the **target-model** KPIs, not the model the user is leaving. Never leave it blank — and never tag it: confidence tags do not appear anywhere in `Role emphasis` (2026-07-23); an inferred KPI set is simply stated (research is hypothesis by nature). **These KPIs also feed the Letter Outline's one `MEASURE(<posture>)` line for every role (2026-12-10): write them as things a leader could choose to measure, so the letter can state them in either posture — what the professional would measure (Director/Head/VP/Chief/GM, `Strategy = Strategic`, or `measurement_posture: measure`) or how the seat is judged (everyone else).**
 
 ---
 
@@ -292,7 +293,11 @@ One line per employer in her role record (`02-professional-background.md` and it
 3. **Every `basis:` is a fact from her role record.** If the only support is inference, the disposition is Descriptor at most; if there is none, Fold. For a career shift, put the creativity into which documented work you surface as the basis — never into the facts themselves. When nothing supports more, fall back to what her career-data says.
 4. **Every employer appears on a line.** A missing employer is a hidden employer.
 
-**The user's standing title rules (`cv_title_rules` in `pipeline-preferences.json`) and the legacy per-role `CV Title Preferences` field are authoritative.** When `queue.md` carries a `USER CV TITLE PREFERENCES` section for the role (rules first, then the legacy field, labelled), apply it as written — a title she states for an employer is that employer's line, marked `| basis: user-stated`, exempt from the limits above (it is her statement about her own title). Standing preferences in her career-data (`01-writing-rules.md`) apply the same way.
+**The user's standing title rules (`cv_title_rules` in `pipeline-preferences.json`) and the legacy per-role `CV Title Preferences` field are authoritative.** When `queue.md` carries a `USER CV TITLE PREFERENCES` section for the role (rules first, then the legacy field, labelled), apply it as written — a title she states for an employer is that employer's line, marked `| basis: set in your preferences file (pipeline-preferences.json)`, exempt from the limits above (it is her statement about her own title). Standing preferences in her career-data (`01-writing-rules.md`) apply the same way.
+
+**`coach-led` entries (2026-11-08, per the user: "for the coach to retitle based on its judgement, the new value in the preferences json should be coach-led").** An employer listed as `coach-led` — or absent from the rules — has NO rule: the coach decides per role under the dispositions above, and such a line never carries the preferences-file label.
+
+**`basis: set in your preferences file (pipeline-preferences.json)` — plain words a user understands, no internal jargon — is reserved for lines copied from that section — never a reason the coach invents (2026-11-08, per the user: a Keep marked "user-stated" for the employer that mattered most, with no way for her to tell where the instruction came from).** Every other Keep carries `reason:` and a role-fact reason. When a standing rule makes a Keep that contradicts the retitling this role calls for, still apply the rule, but name the rule in the line so the user can see where it came from and edit it.
 
 **Her own CV structure rules outrank the plan.** Where her career-data states structure rules of its own (roles that always get a standalone slot, entries flagged mandatory, how a given employer may be placed), never `Fold` against them.
 
@@ -341,6 +346,20 @@ When scoring priority across multiple roles, weight: Company culture and stage f
 
 ---
 
+**`Core Company Facts`** — Always produced for every full-research role. Exactly seven lines, in this order, bare values, nothing else (no sources, no confidence tags, no search narrative, no candidate references, no culture):
+
+```
+Founded: [year]
+Headquarters: [top 1–3 primary locations]
+Leadership: [founders' names and roles only]
+USP: [1–2 sentences max — ONLY the product/product line this role is recruited for]
+Key Scale & Adoption: [strongest published scale figures, e.g. "Used by over 1,600 enterprise customers and trusted by more than 250,000 AI builders and IT teams globally."]
+Funding: [last recorded sum], [last known stage with a trailing "+", e.g. "Series A+"; omit the stage part when unknown]
+Valuation: [last recorded estimate]
+```
+
+Sourcing: company site (About / press / customers), the funding and market-signal research already done for `Landscape`, Crunchbase-style summaries. Run the full ladder before writing `Not disclosed` on any line. `Leadership` lists founders only, even if the CEO is not a founder. `USP` is scoped to the role's product: a multi-product company's line describes the one the JD hires for, never the whole portfolio. This property is the only home for these facts — do not repeat them in `Landscape`, `Role summary`, or `Culture`.
+
 **`Company Stage`** — One of: `Seed`, `Series A`, `Series B`, `Series C`, `Public`, `PE-backed`. Use funding research as the primary source. Omit rather than guess if genuinely unknown.
 
 ---
@@ -381,11 +400,11 @@ If the specific AI category (e.g., conversational AI, NLP, voice agents) is not 
 
 **`Date first advertised`** — When was this role *first* posted? **One site is not enough.** Boards reset the displayed date on every re-post or syndication, so the same role routinely shows "2 days ago" on one site and "6 weeks ago" on another — and the *earliest* credible date is the true one. Procedure:
 
-1. Gather a date from at least two independent sources: LinkedIn "posted X days ago" (calculate the actual calendar date), the original job-board timestamp, the company's own ATS/careers listing, URL date parameters, and any other version surfaced during the JD-mirror search.
+1. Gather a date from at least two independent sources: a board's "posted X days ago" (calculate the actual calendar date), the original job-board timestamp, the company's own ATS/careers listing, URL date parameters, and any other version surfaced during the JD-mirror search.
 2. **Take the earliest credible date** across all sources — not the date on the URL you happened to start from.
 3. Confidence: `[HIGH]` only when a primary source (the company's own ATS/careers page) gives the date, OR when ≥2 independent sources agree. `[LOW]` when only one source was reachable, or sources disagree and none is primary — in that case record a range (`earliest seen – latest seen`) rather than a single date, and note which sources gave which.
 4. If the role has been open >60 days (measured from the earliest date), flag it prominently. If no date is findable on any source, write `Unknown [LOW]` — never guess or approximate a single date.
-5. **Mechanical effort floor (2026-07-29 — a real audit found ~40% of researched roles blank, alongside the confirmed lazy-negative pattern):** if ANY source seen this run displayed a posting age of any kind — LinkedIn "posted X days/weeks ago", a board timestamp, a URL date parameter — `Unknown` is prohibited: compute the calendar date and return it `[LOW]`. `Unknown` is only permitted when every source consulted showed no date signal at all, and the Research confidence check block names those sources.
+5. **Mechanical effort floor (2026-07-29 — a real audit found ~40% of researched roles blank, alongside the confirmed lazy-negative pattern):** if ANY source seen this run displayed a posting age of any kind — "posted X days/weeks ago", a board timestamp, a URL date parameter — `Unknown` is prohibited: compute the calendar date and return it `[LOW]`. `Unknown` is only permitted when every source consulted showed no date signal at all, and the Research confidence check block names those sources.
 6. Intake merges your value **earliest-wins** against the existing property (`career-engine-intake/SKILL.md` Step 0.9a): a populated date is never cleared and never moved later, and an empty field falls back to the row's creation date. Your job is only this run's earliest credible candidate — never return a value shaped to "correct" a prior date to something later.
 
 **`Remote compatibility`** — "Remote" does not mean the same thing everywhere, and misreading it wastes significant effort. Classify against `USER_LOCATION_COUNTRY` (`01-writing-rules.md` §8):
@@ -396,22 +415,22 @@ If the specific AI category (e.g., conversational AI, NLP, voice agents) is not 
 
 **When in doubt, classify `Ambiguous` rather than worldwide-compatible** — a false positive here wastes more effort than a false negative. Output: `Confirmed worldwide` | `Confirmed region-restricted ([region])` | `Ambiguous — [reason and what was checked]`.
 
-**`Hiring Manager's Name`** — Name + title [HIGH], or hypothesis [LOW], or "Not identifiable."
+**`Hiring Manager's Name`** — Name + title [HIGH], name found but title or company unconfirmed [MEDIUM], or hypothesis [LOW], or "Not identifiable."
 
 **How to identify — do not shortcut this. Work through every step before marking "Not identifiable."**
 
 1. **Read the JD text.** Check the byline, "reports to" language, and any named title in the reporting structure. If the JD names a reporting title (e.g., "reports to the CMO"), that title + company is your next search query — go to step 3 immediately.
 2. **Read the company About Us / Team page.** This is mandatory — not optional. Open the page and read it. Note any {{USER_PROFESSION}} function leaders by name and title.
-3. **Google `"[title]" [company name]`** — e.g., `"CMO" Northwind` or `"VP Marketing" Acme Corp`. This often surfaces the person's name directly in search snippet text, press mentions, or LinkedIn previews without requiring a login. Read the first page of results.
-4. **Search company Team/About pages, public bios, and conference/interview sources** and scan **all** people with {{USER_PROFESSION}} titles — not just the most senior one. LinkedIn search-result snippets are hints only; never open LinkedIn pages. Record evidence sources actually checked, flag incomplete coverage, and never invent team members. Map the org layer by layer using {{USER_FUNCTION_SENIORITY_HIERARCHY}} as the reference for title tiers. The most senior {{USER_PROFESSION}} leader is often NOT the hiring manager.
+3. **Google `"[title]" [company name]`** — e.g., `"CMO" Northwind` or `"VP Marketing" Acme Corp`. This often surfaces the person's name directly in search snippet text, or press mentions without requiring a login. Read the first page of results; never open a LinkedIn page.
+4. **Search the user's network sources and any people-search connector for the company** (`references/connector-discovery.md` §5; `coach-research.md` dimension 10) and scan **all** people with {{USER_PROFESSION}} titles — not just the most senior one. Map the org layer by layer using {{USER_FUNCTION_SENIORITY_HIERARCHY}} as the reference for title tiers. The most senior {{USER_PROFESSION}} leader is often NOT the hiring manager.
 5. **Check B2B intelligence platforms.** Search theorg.com, Crunchbase, and ZoomInfo for the company. A Google search for `[company name] theorg` or `[company name] site:theorg.com` is a fast entry point.
 6. **Apply org-layer logic.** If both a top-tier and a mid-tier {{USER_PROFESSION}} leader are visible, the mid-tier leader is the likely hiring manager for any role below the top tier. Do not default to the most senior title.
-7. **If a name is found, check their digital footprint.** Review company blog articles, public X/Twitter posts, and published interviews; LinkedIn search snippets are hints only, never open the page — this surfaces culture signals, priorities, and framing that feeds `Role emphasis`.
+7. **If a name is found, check their digital footprint.** Review their company blog articles, talks, X/Twitter if public, and any published interviews — this surfaces culture signals, priorities, and framing that feeds `Role emphasis`.
 8. Flag explicitly in `Patterns` if there is a layer between the most senior {{USER_PROFESSION}} leader and this role.
 
 **`Person who Advertised Role (if not Hiring Manager)`** — Name + title | Same as hiring manager | Not identifiable. [HIGH/LOW]
 
-**How to identify:** Check the JD posting on the source job board for a poster name or recruiter byline. Search company Team/About pages, public bios, and search-result snippets for the company's recruiter or talent team — cross-reference any name visible on the job posting; never open LinkedIn pages.
+**How to identify:** Check the JD posting on the source job board for a poster name or recruiter byline. Search the network sources, people-search connectors and the public web for the company's recruiter or talent team — cross-reference any name visible on the job posting.
 
 **`Hiring manager's role`** — Title + 1 sentence on what their org position implies for the user's seniority and accountability. Hypothesis flag if not confirmed. [HIGH/LOW]
 

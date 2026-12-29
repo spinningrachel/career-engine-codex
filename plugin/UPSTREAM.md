@@ -1,3 +1,3 @@
 Source: https://github.com/spinningrachel/career-engine-claude
-Commit: e99d58abf55412751af09c667a4bc6e28cc5842b
+Commit: d5ef20098c4ce3d121d042c6785d97348bd4ff39
 MIT; original authorship preserved in LICENSE.
